@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  {% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" class="card-img-top" alt="avatar">
+  {% endif %}
+  <div class="card-body">
+    <h3>{{ profile.user.username }}</h3>
+    <p>{{ profile.bio|default:'No bio' }}</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All profiles</h2>
+<div class="row">
+  {% for p in profiles %}
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        {% if p.avatar.url %}
+          <img src="{{ p.avatar.url }}" class="card-img-top" alt="{{ p.user.username }} avatar">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ p.user.username }}</h5>
+          <p class="card-text">{{ p.bio|default:'No bio' }}</p>
+          <a href="{% url 'accounts:profile_detail' p.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p>No profiles yet.</p>
+  {% endfor %}
+</div>
+<p>JSON API: <a href="{% url 'accounts:profiles_api' %}">{% url 'accounts:profiles_api' %}</a></p>
+{% endblock %}
